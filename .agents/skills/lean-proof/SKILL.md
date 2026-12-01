@@ -2,7 +2,7 @@
 name: lean-proof
 description: Use when driving the Leanstral prover (vibe --agent lean) to generate, complete, repair, or kernel-check Lean 4 proof terms on Windows — headless proof automation, the generate-compile-heal loop, or orchestrating a Lean proof spike such as S2.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   tier: domain
   lanes:
     - output-provenance
@@ -61,6 +61,10 @@ not recur.)
    bare `lake build` can exit 0 as a no-op if the lakefile has no default target.
    Exit 0 = accepted. Confirm the axiom set with `#print axioms` (clean set:
    `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx`, no `native_decide`).
+   Give each theorem its fully qualified name and count one `depends on axioms`
+   or `does not depend on any axioms` line per name. A theorem declared inside a
+   `namespace` and printed bare gets an `Unknown constant` error (Lean 4.36,
+   exit 1) and no axiom line: it was not audited, which is not the same as clean.
 4. **Heal.** On failure, extract the exact kernel message (position + goal
    state) and re-prompt the prover with it. For a hard lemma, decompose it into
    helper lemmas for the prover to fill rather than asking for the whole thing.
