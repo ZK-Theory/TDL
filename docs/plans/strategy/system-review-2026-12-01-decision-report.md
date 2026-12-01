@@ -2,7 +2,7 @@
 
 **Review date:** 2026-12-01. The scheduled `weekly-system-review` task ran on time (Tuesday).
 
-**Canonical source:** `C:\Users\steph\.claude\skill-observations\log.md`. After this review it holds 337 entries, 31 of
+**Canonical source:** `C:\Users\steph\.claude\skill-observations\log.md`. After this review it holds 338 entries, 32 of
 them OPEN (OPEN, ESCALATED or PARTIALLY, per the lint).
 
 **Scope:** every OPEN observation in the shared log, across the five trees named by the 2026-09-25 and 2026-10-02 owner
@@ -40,8 +40,8 @@ controls.
 - **Record (observation log):**
   - **Closed 2 entries** on verified evidence: zktheoryweb PR 56 deleted what each one governed (table below).
   - **Added 10 dated Progress notes** to carried entries.
-  - **Logged 3 observations:** two OPEN (the zk-lean scope finding and the TDL Lean acceptor, both Group N) and one
-    SKILL-lane entry, applied in this PR and ACTIONED.
+  - **Logged 4 observations:** three OPEN (the zk-lean scope finding and the TDL Lean acceptor, both Group N, and the
+    B1 miss, Group M) and one SKILL-lane entry, applied in this PR and ACTIONED.
   - **Archived 5 entries** to `archive/log-2026-12-01.md`: the four skill edits applied in #438 and #452, now on `main`,
     and the shallow-checkout entry closed on 2026-11-24.
 - **Repo skill (applied in this PR, SKILL lane):** `lean-proof` 1.1.0. Step 3 of "Loop-and-verify" now says to give
@@ -51,8 +51,8 @@ controls.
 - **Not changed:** research-observer, the scheduled task, anything on the GATE, INVARIANT or PROCESS lanes, and
   nothing in the other trees. Everything below is a recommendation.
 
-The pre-review log is at `~/.claude/skill-updates/2026-12-01/log/log.md.before`, and the log before the second edit is
-`log.md.before-2` beside it.
+The pre-review log is at `~/.claude/skill-updates/2026-12-01/log/log.md.before`, and the logs before the second and third
+edits are `log.md.before-2` and `log.md.before-3` beside it.
 
 ## Where the last two packets stand
 
@@ -105,12 +105,12 @@ on `main`). Groups B, C, J, M and N changed and are written out in full.
 | J. zktheoryweb: counts the archive left behind | 1 | 2 | J3: delete the `snapshot-opens` store once, then close | `[ ]` J3 done · `[ ]` defer · `[ ]` decline (keep the counts) |
 | K. The design-note review loop | 2 | 2 | K1–K3; K2 is already practice | `[ ]` approve K1–K3 · `[ ]` some (name which) · `[ ]` defer · `[ ]` decline |
 | L. Two guards that pass without covering | 2 | 2 | Widen the notation pattern (L1); put handovers under the readiness guard (L2(a)) | `[ ]` L1 + L2(a) · `[ ]` L1 + L2(b) · `[ ]` defer · `[ ]` decline |
-| M. How a merged packet's decisions get recorded | 1 | 2 | M2 (merge as record, decide by a one-line reply) and M3 (park after three packets) | `[ ]` approve M2+M3 · `[ ]` M2 only · `[ ]` M1 · `[ ]` defer |
+| M. How a packet's decisions get recorded and read back | 2 | 2 | M2 (merge as record, decide by a one-line reply), M3 (park after three packets), M4 (a Decision field the lint reads) | `[ ]` approve M2–M4 · `[ ]` M2+M4 only · `[ ]` M1 · `[ ]` defer |
 | N. zk-lean, a sixth tree, and two Lean acceptors | 4 | 1 | N1(a) add zk-lean to the scope; N2 in zk-lean; N3(a) fix TDL's acceptor | `[ ]` N1(a)+N2+N3(a) · `[ ]` N1(b)+N3(a) · `[ ]` N3(b) instead of N3(a) · `[ ]` defer |
 | This review's 3 closures | — | — | Keep them closed | `[ ]` keep · `[ ]` reopen (name which) |
 | The `lean-proof` edit | — | — | Merge it with this PR | `[ ]` keep · `[ ]` revert |
 
-Total: 2 + 2 + 2 + 4 + 4 + 3 + 2 + 2 + 1 + 2 + 2 + 1 + 4 = **31**.
+Total: 2 + 2 + 2 + 4 + 4 + 3 + 2 + 2 + 1 + 2 + 2 + 2 + 4 = **32**.
 
 ---
 
@@ -149,7 +149,8 @@ audit accepts `Bypass reason: wip` and still reports a bypass with no line.
 **Decision record.** You approved the 2026-11-03 packet (#412) as recommended on 2026-11-08. Its Group A1 was this
 ruleset edit, recorded then as "Stephen's own edit". The 2026-11-17 and 2026-11-24 packets put it to you again as
 "approve B1". That was wrong: the review restated a decided item as pending, which the skill's step 1 says to check
-for. This packet lists it as your action.
+for. This packet lists it as your action, and logs the miss in Group M
+(`2026-12-01-packets-asked-an-approved-limb-again-as-a-decision`).
 
 **This week.**
 - Ruleset 20822054 is unchanged. It was last updated on 2026-09-11, and its required contexts are
@@ -425,9 +426,10 @@ handover without a readiness block is denied, one with a passing block is allowe
 
 ---
 
-## M — How a merged packet's decisions get recorded (1)
+## M — How a packet's decisions get recorded and read back (2)
 
-`2026-11-24-applied-skill-edits-wait-on-the-packets-decisions`.
+`2026-11-24-applied-skill-edits-wait-on-the-packets-decisions`,
+`2026-12-01-packets-asked-an-approved-limb-again-as-a-decision` (new).
 
 **What changed.** The entry was raised because #438's applied skill edits waited on its decisions. Both packets have
 since merged, so the edits are on `origin/main` (`35c69b97`, `b25dd011`) and the entry's control is met. That is M2 in
@@ -438,22 +440,32 @@ practice: the packet merged as a record. But M2 assumed the decisions would foll
 every group again. Groups A and D to H are now in their third packet with no ruling, C in its fourth, and B's two
 entries in their ninth and tenth. Each week the packet grows and the same text is reviewed again.
 
+The reverse also happens: a ruling that was recorded gets missed. B1's approval of 2026-11-08 sits in a narrative
+Progress note on one entry, and the 2026-11-17 and 2026-11-24 packets offered it again as a decision. Step 1 has told
+the review to search the decision record since obs 2026-10-20-progress-notes-restated-a-decided-item-as-pending. That is
+prose, and two runs in a row missed it.
+
 **Proposed action.**
 - **M2 (formalize).** Packets merge as records. Decisions come as a reply on the PR, before or after the merge: one line
   ("approve as recommended", or letters with choices). The next review searches the PR thread for it.
 - **M3 (new).** A group with no ruling after three packets moves to a short "Parked" table in the next packet: one line
   per group, naming the event that brings it back (a recurrence or new evidence). Its entries stay OPEN and stay in the
   ledger. Parking is a deferral with a reason, not a decline. A reply at any time takes it back out.
+- **M4 (new).** The campaign that acts on a ruling writes it on each affected entry as a structured line,
+  `**Decision (YYYY-MM-DD):** <limb> approved|declined|deferred — <where recorded>`. `--packet` prints each OPEN
+  entry's Decision lines beside its ledger group, and fails when the decision summary offers a choice on a limb an
+  entry already records as decided.
 - M1 (two PRs a week) is no longer needed: a merged packet ships its edits.
 
 **Controls.** M2: the next packet's "Where the last packets stand" quotes the reply or says there was none. M3: with no
 ruling on this packet, the 2026-12-08 packet parks A and C to H (19 entries) in one table, unless one of them recurs,
-and the ledger still passes `--packet`.
+and the ledger still passes `--packet`. M4: a fixture log with a Decision line approving B1 and a packet offering
+"approve B1" fails `--packet`; the same packet listing B1 as your action passes.
 
-**Recommended decision:** approve M2 and M3. This review applies neither: both change the research-observer skill and
-the scheduled task, which are your decisions.
+**Recommended decision:** approve M2, M3 and M4. This review applies none of them: they change the research-observer
+skill, the scheduled task and a lint, which are your decisions.
 
-**Decision:** `[ ]` approve M2+M3 · `[ ]` M2 only · `[ ]` M1 · `[ ]` defer
+**Decision:** `[ ]` approve M2–M4 · `[ ]` M2+M4 only · `[ ]` M1 · `[ ]` defer
 
 ---
 
@@ -541,8 +553,8 @@ The third reopens if you revert this PR's edit.
   both stay.
 - **A guard to retire, perhaps.** If L2 goes (b), `dispatch-readiness-guard` and the bus-based APM skills
   (`apm-communication`, `apm-4-check-tasks`, `apm-5-check-reports`) become candidates to retire.
-- **Archival keeps the log flat.** 5 entries archived. The OPEN count is 31: last week's 29, plus the two zk-lean
-  entries logged on 2026-11-25 and the two this review logged, less the two it closed.
+- **Archival keeps the log flat.** 5 entries archived. The OPEN count is 32: last week's 29, plus the two zk-lean
+  entries logged on 2026-11-25 and the three this review logged, less the two it closed.
 - **No skill is proposed for removal.** `lean-proof` grew by four lines.
 
 ---
@@ -565,9 +577,9 @@ edits, and the table is checked with `tools/observation_log_lint.py <log> --pack
 | J | 1 | 2026-11-19-snapshot-retire-needs-netlify-creds-not-provisioned |
 | K | 2 | 2026-11-22-review-loop-briefs-prescribe-unreviewed-designs · 2026-11-20-ellipsis-over-governing-rule-dropped-a-requirement |
 | L | 2 | 2026-11-24-notation-guard-misses-the-unicode-subscript-the-papers-use · 2026-11-24-dispatch-readiness-guard-watches-a-path-dispatch-no-longer-takes |
-| M | 1 | 2026-11-24-applied-skill-edits-wait-on-the-packets-decisions |
+| M | 2 | 2026-11-24-applied-skill-edits-wait-on-the-packets-decisions · 2026-12-01-packets-asked-an-approved-limb-again-as-a-decision |
 | N | 4 | 2026-12-01-zk-lean-tree-outside-the-review-scope · 2026-11-25-zk-lean-accept-sorry-build-check-never-fires · 2026-11-25-zk-lean-gate-blind-to-statement-props-and-mutations-dir · 2026-12-01-lean-acceptor-axiom-audit-reads-an-unparseable-line-as-no-axioms |
-| **Total** | **31** | |
+| **Total** | **32** | |
 
 ---
 
@@ -576,7 +588,7 @@ edits, and the table is checked with `tools/observation_log_lint.py <log> --pack
 | When | Tool | Result |
 |---|---|---|
 | Before this review's edits | `observation_log_lint.py --reachability . --close-conditions . --intake <list>` at `b25dd011` | `334 observation(s): 31 OPEN`. Reachability: 37 hashes, 0 stranded, 4 not commits here. Close conditions: 0 naming PRs (7 name none). Intake: 5 checked, 0 without a row |
-| After the edits | same | `337 observation(s): 31 OPEN`. Reachability: 41 hashes, 0 stranded, 6 not commits here (the new two are zk-lean's and zktheoryweb's). Close conditions: 0 naming PRs (7 name none). Intake: 5 checked, 0 without a row |
+| After the edits | same | `338 observation(s): 32 OPEN`. Reachability: 41 hashes, 0 stranded, 6 not commits here (the new two are zk-lean's and zktheoryweb's). Close conditions: 0 naming PRs (7 name none). Intake: 5 checked, 0 without a row |
 | Register reachability | `check_register_reachability.py --repo .` | 428 unmerged branches, 0 stranded, 0 pending (no open PR) |
 | Bypass audit | `check_bypass_merges.py --days 7` | 1 bypassed update (#452), 6 problems: no reason line, and 5 required checks green 1 to 10 minutes after the merge. Group A |
 | After the edits, `--packet` on this file | `observation_log_lint.py <log> --packet <this file>` | see the PR's test plan |
@@ -585,7 +597,7 @@ The close-condition check resolves TDL PRs only. The one close condition naming 
 `2026-11-25-zk-lean-accept-sorry-build-check-never-fires` ("close when [fixtures] exist in a committed zk-lean tree"),
 was checked by hand: unmet.
 
-The log was edited in two passes, each by a script that refused to write unless:
+The log was edited in three passes, each by a script that refused to write unless:
 - the log matched the bytes it had read (a backup taken first);
 - the id order was unchanged, with new entries appended at the end;
 - the OPEN set changed by exactly the intended ids;
@@ -681,7 +693,7 @@ minutes. Last week's longest shard was 130 minutes. No growth, so nothing to esc
 | What went wrong | Caught by | Observation |
 |---|---|---|
 | The writer-lock flake reddened the nightly; its issue closed with no triage | the suite; the issue policy saw one nightly episode | `2026-11-10-nightly-writer-lock-flake-closes-its-own-issue-untriaged` (C) |
-| Two packets merged with no decision recorded, and an approved item was asked again as a decision | this review's step 0 and the decision record | `2026-11-24-applied-skill-edits-wait-on-the-packets-decisions` (M); B's correction |
+| Two packets merged with no decision recorded, and an approved item was asked again as a decision | this review's step 0 and the decision record | `2026-11-24-applied-skill-edits-wait-on-the-packets-decisions` and `2026-12-01-packets-asked-an-approved-limb-again-as-a-decision` (M) |
 | zktheoryweb removed the prune tooling while the deletion promise for retired counts was unverified | nothing | `2026-11-19-snapshot-retire-needs-netlify-creds-not-provisioned` (J) |
 | A sixth tree's entries entered the log with no path in the review's scope | this review, by searching the disk | `2026-12-01-zk-lean-tree-outside-the-review-scope` (N) |
 | TDL's Lean acceptor reads an unparseable axiom line as clean, held closed only by Lean's quoting | this review's cross-check and probe | `2026-12-01-lean-acceptor-axiom-audit-reads-an-unparseable-line-as-no-axioms` (N) |
@@ -711,7 +723,7 @@ N3(a)'s negative controls, so it stays a GATE item rather than a battery item.
 7. Created this branch from `origin/main` in the linked worktree `.claude/worktrees/system-review-2026-12-01`. Copied
    `.env`, provisioned the worktree with `uv sync --locked --all-extras`, and checked the hooks.
 8. Edited `lean-proof` in `.agents/skills/`, then synced and checked the mirror.
-9. Closed 2 entries, added 10 Progress notes, logged 3 observations and archived 5, through two checked scripts. Backups
-   are in `~/.claude/skill-updates/2026-12-01/log/`.
+9. Closed 2 entries, added 10 Progress notes, logged 4 observations and archived 5, through three checked scripts.
+   Backups are in `~/.claude/skill-updates/2026-12-01/log/`.
 10. Updated `last-review-date.txt` to `2026-12-01`.
 11. Opened this packet as a PR.
