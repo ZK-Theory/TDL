@@ -2,7 +2,7 @@
 name: tda-resource-preflight
 description: Use before launching compute that may exceed ~30 minutes — bootstraps, permutation nulls, Markov batteries, MICE refits, per-cluster or per-individual batteries, PH at high landmark count, large ETL / memory-sensitive dataframe work, or a test group, certification packet, or mutation-control battery expected to run that long.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   tier: core
   lanes:
     - output-provenance
@@ -78,7 +78,14 @@ Runs below before launching it.
 5. Require, non-negotiably: the preflight-selected worker count and wall-time
    budget, chunked checkpointing with resume, progress reporting, date-suffixed
    outputs that never overwrite, recorded seeds, and a stated wall-time
-   estimate BEFORE launch. Progress/checkpoint cadence must be **shorter than
+   estimate BEFORE launch. Check every cheap dependency before the first
+   expensive step, including those only the last step uses: each tool on
+   `PATH` (`command -v`), each input path, and write access and free space at
+   the output. A long job should fail in its first second, not its last. On
+   2026-12-07 a Zenodo packaging script ran about 13 minutes of xz
+   compression and per-file hash checks, then stopped at its final step on
+   `zip: command not found`, and the rerun repeated all of it.
+   Progress/checkpoint cadence must be **shorter than
    the operator's patience** — an interval longer than the operator will wait
    is indistinguishable from a stall and provokes destructive "fixes" (a kill,
    or a rewrite of a healthy run). Size the first-output expectation by result
@@ -242,6 +249,8 @@ stderr line becomes a `NativeCommandError` and aborts the run. Use
 - [ ] Progress cadence shorter than operator patience; an immediate launch
       heartbeat emitted (a cost-ordered / in-order-yield queue delays first real output).
 - [ ] Memory-per-worker × workers checked against the machine; disk checked.
+- [ ] Every tool and input the run needs, the last step's included, checked
+      before the first expensive step.
 - [ ] Preflight record written.
 - [ ] For a test or certification run: one test timed alone and profiled before
       scale-out, and any rise past the owner's recorded threshold or breach of a
